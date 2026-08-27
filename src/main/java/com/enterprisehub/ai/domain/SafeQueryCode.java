@@ -1,0 +1,9 @@
+package com.enterprisehub.ai.domain;
+
+public enum SafeQueryCode {
+    APPLICATION_COUNT_BY_DEPARTMENT,
+    APPLICATION_AMOUNT_BY_TYPE,
+    EXPENSE_AMOUNT_BY_MONTH,
+    CONTRACT_EXPIRING_COUNT,
+    ASSET_STATUS_SUMMARY
+}

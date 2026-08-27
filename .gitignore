@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+.env
+frontend/node_modules/
+frontend/dist/
+backups/
+performance/results.jtl
+performance/report/
+docs

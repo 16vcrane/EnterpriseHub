@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: enterprise-hub
+  profiles:
+    default: local
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: non_null
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+enterprise:
+  security:
+    access-token-ttl: PT30M
+    refresh-token-ttl: P7D
+    jwt-secret: ${JWT_SECRET:enterprise-hub-development-secret-key-change-me-2026}
+  idempotency:
+    ttl: PT10M
+  outbox:
+    dispatch-interval: PT5S
+    batch-size: 100
+    confirm-timeout: PT5S
+  contract-expiry:
+    cron: "0 0 1 * * *"
+  ai:
+    model-name: ${AI_MODEL_NAME:deterministic-policy-assistant}
+    timeout: ${AI_TIMEOUT:PT2S}
+    rate-limit-per-minute: ${AI_RATE_LIMIT_PER_MINUTE:30}
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    public-endpoint: ${MINIO_PUBLIC_ENDPOINT:${MINIO_ENDPOINT:http://localhost:9000}}
+    access-key: ${MINIO_ACCESS_KEY:enterprise_hub}
+    secret-key: ${MINIO_SECRET_KEY:change-me-minio-password}
+    bucket: ${MINIO_BUCKET:enterprise-hub}
